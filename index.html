@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>មជ្ឈមណ្ឌលបម្រើអតិថិជន - TikTok VS YouTube</title>
+    
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Three.js for 3D Space, Planets & Alien UFO Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Kantumruy Pro & Battambang (Khmer) & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        khmer: ['"Kantumruy Pro"', '"Battambang"', 'sans-serif'],
+                        cyber: ['"Orbitron"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#04050a',
+                        cardDark: 'rgba(14, 18, 34, 0.72)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #04050a;
+            color: #ffffff;
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* 3D Space Canvas Background */
+        #space-3d-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Rich Cosmic Nebula Glow Layer */
+        .cosmic-aura-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 18%, rgba(0, 242, 254, 0.16), transparent 42%),
+                radial-gradient(circle at 85% 22%, rgba(255, 0, 80, 0.15), transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(255, 215, 0, 0.13), transparent 50%),
+                radial-gradient(circle at 75% 70%, rgba(138, 43, 226, 0.16), transparent 45%);
+        }
+
+        /* 3D Glassmorphism Card with Shining Specular Sheen */
+        .glass-3d {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(24, 32, 60, 0.78), rgba(9, 13, 27, 0.88));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 
+                0 18px 40px -8px rgba(0, 0, 0, 0.85),
+                0 0 22px rgba(0, 242, 254, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Left-to-Right Shining Glint Sweep on Boxes */
+        .glass-3d::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.06),
+                rgba(255, 255, 255, 0.22),
+                rgba(255, 255, 255, 0.06),
+                transparent
+            );
+            transform: rotate(22deg);
+            animation: cardShineSweep 4.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cardShineSweep {
+            0% { left: -75%; opacity: 0; }
+            20% { opacity: 1; }
+            55% { left: 135%; opacity: 0.9; }
+            100% { left: 135%; opacity: 0; }
+        }
+
+        /* Left-to-Right Shining Text Animation */
+        .shine-text-ltr {
+            background: linear-gradient(
+                90deg,
+                #e2e8f0 0%,
+                #00f2fe 25%,
+                #ffffff 50%,
+                #ffd700 75%,
+                #e2e8f0 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlintLTR 3.2s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.35));
+        }
+
+        @keyframes textGlintLTR {
+            0% { background-position: 100% center; }
+            100% { background-position: -150% center; }
+        }
+
+        /* Special Box Burning Gold/Cyan/Magenta Glow */
+        .special-box-glow {
+            position: relative;
+            border-radius: 1.35rem;
+            z-index: 1;
+        }
+        .special-box-glow::before {
+            content: "";
+            position: absolute;
+            inset: -2.5px;
+            border-radius: 1.45rem;
+            background: linear-gradient(90deg, #ffd700, #ff5400, #ff0055, #00f2fe, #ffd700);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: neonFlow 3.5s linear infinite;
+            box-shadow: 0 0 25px rgba(255, 180, 0, 0.45);
+        }
+
+        /* Multi-color Neon Animated Border */
+        .neon-border-box {
+            position: relative;
+            border-radius: 1.25rem;
+            z-index: 1;
+        }
+        .neon-border-box::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 1.35rem;
+            background: linear-gradient(45deg, #00f2fe, #ff0050, #ffd700, #8a2be2, #00f2fe);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: neonFlow 5s ease infinite;
+            opacity: 0.88;
+        }
+
+        @keyframes neonFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Golden Fire VS Text Effect */
+        .vs-fire-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-shadow:
+                0 0 8px #ffffff,
+                0 0 18px #fff3b0,
+                0 -4px 24px #ffd700,
+                0 -10px 38px #ff9e00,
+                0 -18px 55px #ff5400,
+                0 -26px 75px #ff0000;
+            animation: fireFlicker 0.14s infinite alternate ease-in-out, vsPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fireFlicker {
+            0% {
+                transform: scale(1) skewX(-1deg);
+                text-shadow:
+                    0 0 8px #ffffff,
+                    0 0 16px #ffe66d,
+                    0 -5px 25px #ffd700,
+                    0 -12px 42px #ff9500,
+                    0 -20px 60px #ff3c00;
+            }
+            100% {
+                transform: scale(1.04) skewX(1deg);
+                text-shadow:
+                    0 0 10px #ffffff,
+                    0 0 22px #fff3b0,
+                    0 -7px 30px #ffcc00,
+                    0 -16px 50px #ff8800,
+                    0 -25px 72px #ff2a00;
+            }
+        }
+
+        @keyframes vsPopIn {
+            0% { opacity: 0; transform: scale(0.2); filter: blur(10px); }
+            70% { opacity: 1; transform: scale(1.25); filter: blur(0px); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Floating Flame Aura Behind VS */
+        .fire-aura {
+            background: radial-gradient(circle, rgba(255,215,0,0.55) 0%, rgba(255,123,0,0.3) 45%, rgba(255,0,0,0) 72%);
+            filter: blur(12px);
+            animation: auraPulse 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes auraPulse {
+            0% { transform: scale(0.9) translateY(2px); opacity: 0.75; }
+            100% { transform: scale(1.2) translateY(-6px); opacity: 1; }
+        }
+
+        /* Intro Slide Animations */
+        .tiktok-box-initial {
+            opacity: 0;
+            transform: translateX(-160px) scale(0.75) rotateY(25deg);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tiktok-box-center {
+            opacity: 1;
+            transform: translateX(0px) scale(1) rotateY(0deg);
+        }
+
+        .youtube-box-initial {
+            opacity: 0;
+            transform: translateX(160px) scale(0.75) rotateY(-25deg);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .youtube-box-center {
+            opacity: 1;
+            transform: translateX(0px) scale(1) rotateY(0deg);
+        }
+
+        @keyframes spinClash {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(180deg) scale(1.12); }
+            50% { transform: rotate(360deg) scale(1); }
+            75% { transform: rotate(540deg) scale(1.12); }
+            100% { transform: rotate(720deg) scale(1); }
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinning-box {
+            animation: spinClash 0.65s linear infinite;
+        }
+
+        .spinning-ring {
+            animation: orbitSpin 1.4s linear infinite;
+        }
+
+        .segment-active {
+            background: linear-gradient(90deg, #00f2fe, #ffd700, #ff0050);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.85);
+            transform: scaleY(1.12);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04050a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- 3D SPACE, PLANETS, STARS & ALIEN UFO BACKGROUND -->
+    <canvas id="space-3d-canvas"></canvas>
+    <div class="cosmic-aura-overlay"></div>
+
+    <!-- TOP LIVE NETWORK & SMALL ADMIN BUTTON HEADER (ORIGINAL STYLE RESTORED) -->
+    <header id="network-header" class="fixed top-0 left-0 right-0 z-50 px-3 pt-2 pb-1.5">
+        <div class="max-w-md mx-auto glass-3d rounded-2xl px-3.5 py-2 flex items-center justify-between border border-white/15 shadow-lg gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
+                    <div class="flex items-end gap-[2px] h-3.5">
+                        <span class="w-1 h-1.5 bg-emerald-400 rounded-full"></span>
+                        <span class="w-1 h-2 bg-emerald-400 rounded-full"></span>
+                        <span class="w-1 h-2.5 bg-emerald-400 rounded-full"></span>
+                        <span class="w-1 h-3.5 bg-emerald-400 rounded-full"></span>
+                    </div>
+                    <span id="net-pulse-dot" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                </div>
+
+                <div class="leading-tight">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] text-slate-300 font-medium">អ៊ីនធឺណិត៖</span>
+                        <span id="net-type-badge" class="font-cyber text-xs font-extrabold px-1.5 py-0.5 rounded bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm">
+                            5G
+                        </span>
+                    </div>
+                    <p id="net-status-text" class="text-[10px] text-emerald-400 font-medium mt-0.5">
+                        តភ្ជាប់រួចរាល់ • ល្បឿនល្អ
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-right">
+                <div class="bg-black/45 border border-white/10 rounded-xl px-2 py-1">
+                    <div class="text-[8px] text-slate-400 uppercase tracking-wider">ល្បឿន</div>
+                    <div class="font-cyber text-[11px] font-bold text-cyan-300">
+                        <span id="net-speed">48.5</span> <span class="text-[8px] font-normal text-slate-300">Mbps</span>
+                    </div>
+                </div>
+                <div class="bg-black/45 border border-white/10 rounded-xl px-2 py-1">
+                    <div class="text-[8px] text-slate-400 uppercase tracking-wider">Ping</div>
+                    <div class="font-cyber text-[11px] font-bold text-amber-300">
+                        <span id="net-ping">24</span> <span class="text-[8px] font-normal text-slate-300">ms</span>
+                    </div>
+                </div>
+                <!-- SMALL ADMIN BOX BUTTON -->
+                <button onclick="handleAdminButtonClick()" id="top-admin-btn" 
+                        class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/40 hover:to-rose-500/40 active:scale-95 border border-amber-400/50 text-[11px] font-extrabold text-amber-300 shadow-[0_0_12px_rgba(255,193,7,0.25)] transition">
+                    អតមីន
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- STAGE 1: INTRO ANIMATION OVERLAY -->
+    <div id="intro-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-4 bg-[#04050a]/75 backdrop-blur-sm transition-opacity duration-700">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full border border-amber-500/15 spinning-ring"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] rounded-full border border-dashed border-cyan-400/20" style="animation: orbitSpin 2.5s linear infinite reverse;"></div>
+        </div>
+
+        <div class="relative w-full max-w-sm h-64 flex items-center justify-center">
+            <div id="clash-ring" class="absolute w-56 h-56 rounded-full opacity-0 transition-opacity duration-300 pointer-events-none"
+                 style="background: conic-gradient(from 0deg, #00f2fe, #ffd700, #ff0050, #00f2fe); filter: blur(18px);">
+            </div>
+
+            <div id="arena-cluster" class="relative z-10 flex items-center justify-center gap-3 sm:gap-4">
+                <!-- TIKTOK 3D BOX -->
+                <div id="tiktok-intro-box" class="tiktok-box-initial w-24 h-24 sm:w-28 sm:h-28 rounded-3xl glass-3d flex flex-col items-center justify-center relative border-2 border-cyan-400/60 shadow-[0_0_25px_rgba(0,242,254,0.45)]">
+                    <div id="intro-tiktok-icon-wrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black/80 flex items-center justify-center shadow-inner border border-white/10 overflow-hidden"></div>
+                    <span class="mt-1.5 text-xs font-bold tracking-wide text-cyan-200">TikTok</span>
+                </div>
+
+                <!-- CENTER GOLDEN FIRE "VS" -->
+                <div id="vs-center-badge" class="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 z-20">
+                    <div class="absolute inset-0 rounded-full fire-aura"></div>
+                    <canvas id="fire-embers-canvas" class="absolute -inset-8 w-36 h-36 sm:w-40 sm:h-40 pointer-events-none"></canvas>
+                    <span class="vs-fire-text text-4xl sm:text-5xl select-none relative z-10">VS</span>
+                </div>
+
+                <!-- YOUTUBE 3D BOX -->
+                <div id="youtube-intro-box" class="youtube-box-initial w-24 h-24 sm:w-28 sm:h-28 rounded-3xl glass-3d flex flex-col items-center justify-center relative border-2 border-red-500/70 shadow-[0_0_25px_rgba(255,0,51,0.45)]">
+                    <div id="intro-youtube-icon-wrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-red-600 to-rose-800 flex items-center justify-center shadow-lg border border-red-400/30 overflow-hidden"></div>
+                    <span class="mt-1.5 text-xs font-bold tracking-wide text-rose-200">YouTube</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Counter & Loading Bar (0% -> 100%) -->
+        <div id="loading-panel" class="w-full max-w-xs mt-6 text-center opacity-0 transition-opacity duration-300">
+            <div class="flex items-center justify-between text-xs mb-2 px-1">
+                <span id="loading-status-label" class="text-amber-300 font-medium animate-pulse">កំពុងភ្ជាប់ប្រព័ន្ធ...</span>
+                <span id="loading-percent" class="font-cyber text-base font-extrabold text-white drop-shadow-[0_0_8px_rgba(255,215,0,0.8)]">0%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-slate-900/90 p-0.5 border border-white/15 shadow-inner overflow-hidden">
+                <div id="loading-bar-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 transition-all duration-75 shadow-[0_0_12px_rgba(255,190,0,0.8)]"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2.5">សូមរង់ចាំបន្តិច កំពុងរៀបចំមជ្ឈមណ្ឌលបម្រើអតិថិជន...</p>
+        </div>
+    </div>
+
+    <!-- STAGE 2: MAIN CUSTOMER SERVICE MINI APP DASHBOARD (NO BOTTOM NAV BAR) -->
+    <main id="main-app" class="relative z-10 hidden opacity-0 transition-opacity duration-700 pt-20 pb-12 px-4 max-w-md mx-auto">
+        
+        <!-- User Welcome & Replay Intro Header -->
+        <div class="glass-3d rounded-2xl p-4 mb-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-cyan-500 p-[2px]">
+                    <div class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center text-lg font-bold text-amber-300" id="tg-avatar">
+                        VIP
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-sm font-extrabold shine-text-ltr" id="tg-username">សួស្តី អតិថិជន!</h1>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">អនឡាញ 24/7</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-0.5">មជ្ឈមណ្ឌលទាញយក & បម្រើអតិថិជន</p>
+                </div>
+            </div>
+
+            <button onclick="replayIntro()" title="មើលចលនាបើកឆាកម្តងទៀត" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-amber-300 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- TWO VERIFIED LIVE VISITOR STAT BOXES BELOW GREETING (TOP = TEXT, BOTTOM = NUMBER, SHINING LTR TEXT) -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+            <!-- Box 1: ចំនួនមនុស្សប្រើប្រាស់បច្ចុប្បន្ន -->
+            <div class="glass-3d rounded-2xl p-3.5 text-center border border-cyan-400/35">
+                <div class="text-[11px] font-extrabold shine-text-ltr leading-snug mb-1.5">
+                    ចំនួនមនុស្សប្រើប្រាស់បច្ចុប្បន្ន
+                </div>
+                <div id="live-active-users-count" class="font-cyber text-xl font-black text-cyan-300 drop-shadow-[0_0_10px_rgba(0,242,254,0.65)]">
+                    1
+                </div>
+            </div>
+
+            <!-- Box 2: អ្នកចូលប្រើប្រាស់សកម្មថ្ងៃនេះ -->
+            <div class="glass-3d rounded-2xl p-3.5 text-center border border-amber-400/35">
+                <div class="text-[11px] font-extrabold shine-text-ltr leading-snug mb-1.5">
+                    អ្នកចូលប្រើប្រាស់សកម្មថ្ងៃនេះ
+                </div>
+                <div id="verified-today-users-count" class="font-cyber text-xl font-black text-amber-300 drop-shadow-[0_0_10px_rgba(255,215,0,0.65)]">
+                    1
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW A: HOME HUB (SPECIAL BOX AT TOP + TIKTOK VS YOUTUBE + "មុខងារទាំងអស់" CARD) -->
+        <section id="service-selection-hub" class="space-y-4">
+
+            <!-- SPECIAL BOX AT THE TOP ("ប្រអប់ពិសេស") -->
+            <div onclick="openSpecialBoxModal()" class="special-box-glow cursor-pointer group active:scale-[0.98] transition-transform duration-200">
+                <div class="glass-3d rounded-[20px] p-4 flex items-center justify-between border border-amber-300/40">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/30 via-rose-500/25 to-cyan-500/30 border-2 border-amber-300/70 flex items-center justify-center text-2xl shadow-[0_0_22px_rgba(255,200,0,0.45)] group-hover:scale-105 transition-transform">
+                            👑
+                        </div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/40 mb-1">VIP EXCLUSIVE</span>
+                            <h3 class="text-base font-black shine-text-ltr">ប្រអប់ពិសេស</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">មុខងារពិសេស & ជំនួយរហ័សសម្រាប់សមាជិក</p>
+                        </div>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-300/40 flex items-center justify-center text-amber-300 group-hover:translate-x-1 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-1">
+                <h2 class="text-sm font-extrabold shine-text-ltr">ជ្រើសរើសប្រអប់សេវាកម្មខាងក្រោម</h2>
+                <p class="text-xs text-slate-300">ចុចលើប្រអប់ណាមួយដើម្បីទាញយកវីដេអូ ឬ បទចម្រៀង</p>
+            </div>
+
+            <!-- BOX 1: សេវាកម្ម TikTok -->
+            <div id="home-card-tiktok" onclick="handleServiceCardClick('tiktok')" class="neon-border-box cursor-pointer group active:scale-[0.98] transition-transform duration-200 relative">
+                <div class="glass-3d rounded-[20px] p-5 flex items-center justify-between relative overflow-hidden">
+                    <div class="flex items-center gap-4">
+                        <div id="home-tiktok-icon-wrap" class="w-16 h-16 rounded-2xl bg-black/80 border-2 border-cyan-400/60 flex items-center justify-center shadow-[0_0_25px_rgba(0,242,254,0.45)] group-hover:scale-105 transition-transform overflow-hidden"></div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-1">គ្មាន Logo • HD</span>
+                            <h3 class="text-lg font-extrabold shine-text-ltr">សេវាកម្ម TikTok</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">ទាញយកវីដេអូ ឬ បទចម្រៀង MP3</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 group-hover:translate-x-1 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="lock-overlay-home-tiktok" class="hidden absolute inset-0 z-20 rounded-[20px] bg-slate-950/88 backdrop-blur-md border-2 border-rose-500/85 flex flex-col items-center justify-center text-center p-3">
+                    <div class="flex items-center gap-2 text-rose-500 mb-1">
+                        <span class="text-2xl">⚠️</span>
+                        <span class="text-xl font-black">❌</span>
+                    </div>
+                    <span class="text-sm font-extrabold text-rose-400 tracking-wide">បិទបណ្ដោះអាសន្ន</span>
+                </div>
+            </div>
+
+            <!-- Center VS Divider -->
+            <div class="flex items-center justify-center py-1">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+                <span class="vs-fire-text text-xl px-4">VS</span>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+            </div>
+
+            <!-- BOX 2: សេវាកម្ម YouTube -->
+            <div id="home-card-youtube" onclick="handleServiceCardClick('youtube')" class="neon-border-box cursor-pointer group active:scale-[0.98] transition-transform duration-200 relative">
+                <div class="glass-3d rounded-[20px] p-5 flex items-center justify-between relative overflow-hidden">
+                    <div class="flex items-center gap-4">
+                        <div id="home-youtube-icon-wrap" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-rose-800 border-2 border-red-400/60 flex items-center justify-center shadow-[0_0_25px_rgba(255,0,51,0.45)] group-hover:scale-105 transition-transform overflow-hidden"></div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500/20 text-rose-300 border border-red-400/30 mb-1">1080p • 4K • MP3</span>
+                            <h3 class="text-lg font-extrabold shine-text-ltr">សេវាកម្ម YouTube</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">ទាញយកវីដេអូច្បាស់ ឬ ភ្លេងសុទ្ធ</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-red-500/15 border border-red-400/40 flex items-center justify-center text-rose-300 group-hover:translate-x-1 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="lock-overlay-home-youtube" class="hidden absolute inset-0 z-20 rounded-[20px] bg-slate-950/88 backdrop-blur-md border-2 border-rose-500/85 flex flex-col items-center justify-center text-center p-3">
+                    <div class="flex items-center gap-2 text-rose-500 mb-1">
+                        <span class="text-2xl">⚠️</span>
+                        <span class="text-xl font-black">❌</span>
+                    </div>
+                    <span class="text-sm font-extrabold text-rose-400 tracking-wide">បិទបណ្ដោះអាសន្ន</span>
+                </div>
+            </div>
+
+            <!-- BOX 3: SQUARE CARD "មុខងារទាំងអស់" WITH 4-CIRCLE ICON (2 TOP, 2 BOTTOM) -->
+            <div onclick="openAllFeaturesNewPage()" class="neon-border-box cursor-pointer group active:scale-[0.98] transition-transform duration-200">
+                <div class="glass-3d rounded-[20px] p-4 flex items-center justify-between relative overflow-hidden">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-amber-500/20 border-2 border-cyan-400/60 flex items-center justify-center shadow-[0_0_22px_rgba(0,242,254,0.35)] group-hover:scale-105 transition-transform">
+                            <!-- 4-Circle Grid Icon (2 on top, 2 on bottom) -->
+                            <svg class="w-9 h-9 text-cyan-300 drop-shadow-[0_0_8px_rgba(0,242,254,0.8)]" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="7.5" cy="7.5" r="3.3" />
+                                <circle cx="16.5" cy="7.5" r="3.3" />
+                                <circle cx="7.5" cy="16.5" r="3.3" />
+                                <circle cx="16.5" cy="16.5" r="3.3" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 mb-1">ផ្ទាំងថ្មី • ជួរគូ</span>
+                            <h3 class="text-lg font-extrabold shine-text-ltr">មុខងារទាំងអស់</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">បើកផ្ទាំងមុខងារទាំងអស់ជាជួរដេក (២ លើ ២ ក្រោម)</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 group-hover:translate-x-1 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW B: NEW PAGE "មុខងារទាំងអស់" (PAIRED HORIZONTAL ROWS: 2 PER ROW) -->
+        <section id="all-features-new-page" class="hidden space-y-4">
+            <div class="glass-3d rounded-2xl p-3.5 flex items-center justify-between border border-cyan-400/40">
+                <button onclick="backToHomeHub()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-xs font-bold text-slate-200 flex items-center gap-1.5 border border-white/10">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    ត្រឡប់ក្រោយ
+                </button>
+                <div class="text-right">
+                    <h2 class="text-sm font-black shine-text-ltr">ផ្ទាំងមុខងារទាំងអស់</h2>
+                    <p class="text-[10px] text-slate-300">រៀបជាជួរដេក មួយគូៗ (<span id="all-features-count" class="font-cyber text-cyan-300">2</span> មុខងារ)</p>
+                </div>
+            </div>
+
+            <!-- Paired Horizontal Rows Container (grid-cols-2 = 2 boxes per horizontal row) -->
+            <div id="all-features-paired-grid" class="grid grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- VIEW C: STEP-BY-STEP INTERACTIVE DOWNLOAD WIZARD PANEL -->
+        <section id="download-wizard-panel" class="hidden space-y-4">
+            <div class="glass-3d rounded-2xl p-3.5 flex items-center justify-between">
+                <button onclick="cancelAndBackToHub()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-xs font-semibold text-slate-200 flex items-center gap-1.5 border border-white/10">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    ត្រឡប់ក្រោយ
+                </button>
+                <div id="wizard-service-badge" class="flex items-center gap-2 font-bold text-sm text-cyan-300"></div>
+            </div>
+
+            <!-- STEP 1: LINK INPUT CARD -->
+            <div id="step-1-link-card" class="neon-border-box">
+                <div class="glass-3d rounded-[20px] p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-cyber text-xs font-extrabold flex items-center justify-center">1</span>
+                        <h3 class="text-sm font-bold shine-text-ltr">បញ្ចូលតំណភ្ជាប់វីដេអូ</h3>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-white font-medium leading-relaxed mb-3">
+                        សូមដាក់លីងតំណភ្ជាប់វីដេអូរបស់អ្នកដែលអ្នកចង់ទាញ
+                    </p>
+
+                    <div class="relative flex items-center gap-2 mb-4">
+                        <input id="video-url-input" type="url" oninput="handleLinkInputChange()" 
+                               placeholder="https://..." 
+                               class="w-full bg-black/60 border-2 border-white/15 focus:border-amber-400 rounded-2xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition">
+                        <button onclick="autoPasteLinkFromClipboard()" class="px-3.5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500/25 to-amber-500/25 hover:from-cyan-500/40 hover:to-amber-500/40 active:scale-95 text-xs font-extrabold text-amber-300 border border-amber-400/40 whitespace-nowrap shadow-[0_0_12px_rgba(255,193,7,0.2)] transition">
+                            ⚡ ដាក់ស្វ័យប្រវត្តិ
+                        </button>
+                    </div>
+
+                    <div id="step-1-buttons" class="grid grid-cols-2 gap-3 transition-all duration-300">
+                        <button onclick="cancelAndBackToHub()" class="py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-rose-500/20 hover:bg-rose-500/30 active:scale-95 border border-rose-500/50 text-rose-200 transition">
+                            បោះបង់
+                        </button>
+                        <button id="btn-step1-continue" onclick="goToFormatSelection()" disabled 
+                                class="py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-slate-700/60 text-slate-400 border border-white/10 cursor-not-allowed transition-all">
+                            បន្ត
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: FORMAT SELECTION (VIDEO MP4 vs AUDIO MP3) -->
+            <div id="step-2-format-card" class="hidden glass-3d rounded-[20px] p-5 border border-amber-400/30">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-cyber text-xs font-extrabold flex items-center justify-center">2</span>
+                    <h3 class="text-sm font-bold shine-text-ltr">ជ្រើសរើសប្រភេទឯកសារដែលចង់បាន</h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="opt-video" onclick="selectMediaFormat('video')" 
+                            class="p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-500/20 text-left transition-all active:scale-95 shadow-[0_0_18px_rgba(0,242,254,0.25)]">
+                        <div class="text-2xl mb-1.5">🎬</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white">ប្រភេទវីដេអូ</div>
+                        <div class="text-[11px] text-cyan-300 font-semibold mt-0.5">Video MP4 (HD)</div>
+                    </button>
+
+                    <button id="opt-audio" onclick="selectMediaFormat('audio')" 
+                            class="p-4 rounded-2xl border-2 border-white/10 bg-white/5 hover:bg-white/10 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1.5">🎵</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white">ប្រភេទបទចម្រៀង</div>
+                        <div class="text-[11px] text-amber-300 font-semibold mt-0.5">Audio MP3 (ភ្លេង)</div>
+                    </button>
+                </div>
+
+                <button onclick="startSegmentedProcessing()" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 hover:brightness-110 active:scale-[0.98] transition shadow-[0_0_22px_rgba(255,193,7,0.45)]">
+                    បន្ត
+                </button>
+            </div>
+
+            <!-- STEP 3: SEGMENTED STEP-BY-STEP PROGRESS -->
+            <div id="step-3-processing-card" class="hidden glass-3d rounded-[20px] p-5 border border-cyan-400/40 text-center">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full border-4 border-cyan-400/20 border-t-amber-400 border-r-cyan-400 animate-spin flex items-center justify-center">
+                    <span class="text-lg">⚙️</span>
+                </div>
+                <h4 id="process-step-title" class="text-sm font-bold text-amber-300 mb-1">កំពុងវិលដំណើរការមួយកាំៗ...</h4>
+                <p id="process-step-sub" class="text-xs text-slate-300 mb-4">កំពុងទាញទិន្នន័យពិតពីតំណភ្ជាប់របស់អ្នក</p>
+
+                <div id="segmented-bar-container" class="grid grid-cols-12 gap-1.5 h-4 p-1 rounded-xl bg-black/60 border border-white/15 mb-2"></div>
+                <div class="flex justify-between text-[11px] font-cyber text-slate-300 px-1">
+                    <span>ដំណើរការ</span>
+                    <span id="process-percent-text" class="text-amber-300 font-bold">0%</span>
+                </div>
+            </div>
+
+            <!-- STEP 4: COMPLETED MEDIA RESULT & DUAL DOWNLOAD BUTTONS -->
+            <div id="step-4-result-card" class="hidden neon-border-box">
+                <div class="glass-3d rounded-[20px] p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="result-status-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold flex items-center gap-1.5">
+                            <span>✅</span> រួចរាល់ 100%
+                        </span>
+                        <span id="result-file-badge" class="font-cyber text-xs font-bold text-amber-300">MP4 HD</span>
+                    </div>
+
+                    <h4 id="result-media-title" class="text-xs sm:text-sm font-bold text-white mb-3 line-clamp-2">
+                        ឯកសាររបស់អ្នកត្រូវបានរៀបចំរួចរាល់
+                    </h4>
+
+                    <div id="media-preview-wrapper" class="rounded-2xl overflow-hidden bg-black/80 border border-white/15 mb-4"></div>
+
+                    <div id="download-action-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="triggerRealDownload('phone')" class="py-3.5 px-3 rounded-2xl font-bold text-xs text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_18px_rgba(0,242,254,0.35)] flex items-center justify-center gap-2">
+                            <span class="text-base">📱</span>
+                            <span>ទាញយកចូលទូរសព្ទ</span>
+                        </button>
+                        <button onclick="triggerRealDownload('pc')" class="py-3.5 px-3 rounded-2xl font-bold text-xs text-slate-950 bg-gradient-to-r from-amber-300 to-orange-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_18px_rgba(255,193,7,0.35)] flex items-center justify-center gap-2">
+                            <span class="text-base">💻</span>
+                            <span>ទាញយកចូលកុំព្យូទ័រ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW D: ADMIN CONTROL PANEL (ONLY ACCESSIBLE BY ID 8730273904) -->
+        <section id="admin-control-panel" class="hidden space-y-4">
+            <div class="glass-3d rounded-2xl p-4 border border-amber-400/50 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-cyber text-[10px] font-black">ADMIN</span>
+                        <h2 class="text-base font-extrabold shine-text-ltr">ផ្ទាំងគ្រប់គ្រងអតមីន</h2>
+                    </div>
+                    <p class="text-[11px] text-emerald-400 mt-0.5">ផ្ទៀងផ្ទាត់ ID: 8730273904 ជោគជ័យ</p>
+                </div>
+                <button onclick="backToHomeHub()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 border border-white/10">
+                    ត្រឡប់ក្រោយ
+                </button>
+            </div>
+
+            <!-- Admin 3 Main Menu Tabs -->
+            <div class="grid grid-cols-3 gap-2">
+                <button id="admin-tab-add" onclick="switchAdminSubTab('add')" 
+                        class="p-3 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-blue-600/30 border-2 border-cyan-400 text-center transition active:scale-95">
+                    <div class="text-xl mb-1">➕</div>
+                    <div class="text-[11px] font-extrabold text-white">បន្ថែមប្រអប់</div>
+                </button>
+
+                <button id="admin-tab-disable" onclick="switchAdminSubTab('disable')" 
+                        class="p-3 rounded-2xl bg-white/5 border-2 border-white/10 text-center transition active:scale-95">
+                    <div class="text-xl mb-1">🚫</div>
+                    <div class="text-[11px] font-extrabold text-white">បិទម៉ឺនុយ</div>
+                </button>
+
+                <button id="admin-tab-cd" onclick="switchAdminSubTab('cd')" 
+                        class="p-3 rounded-2xl bg-white/5 border-2 border-white/10 text-center transition active:scale-95">
+                    <div class="text-xl mb-1">💿</div>
+                    <div class="text-[11px] font-extrabold text-white">ដូររូប CD</div>
+                </button>
+            </div>
+
+            <!-- SUB-PANEL 1: ➕ បន្ថែមប្រអប់ -->
+            <div id="admin-sub-add" class="neon-border-box">
+                <div class="glass-3d rounded-[20px] p-5 space-y-3.5">
+                    <h3 class="text-sm font-extrabold shine-text-ltr flex items-center gap-2">
+                        <span>➕</span> បង្កើតប្រអប់សេវាកម្មថ្មី (ធ្លាក់ចូល «មុខងារទាំងអស់»)
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">១. រូបតំណាងក្នុងប្រអប់ (Upload រូបភាព ឬ វាយ Emoji)</label>
+                        <div class="flex items-center gap-3">
+                            <div id="new-box-icon-preview" class="w-14 h-14 rounded-2xl bg-black/70 border border-cyan-400/50 flex items-center justify-center text-2xl overflow-hidden shrink-0">
+                                🚀
+                            </div>
+                            <div class="flex-1 space-y-1.5">
+                                <input type="file" id="new-box-icon-file" accept="image/*" onchange="handleNewBoxImageUpload(event)"
+                                       class="block w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 cursor-pointer">
+                                <input type="text" id="new-box-emoji-input" oninput="handleNewBoxEmojiInput(this.value)" placeholder="ឬវាយ Emoji ឧ. 🎮, 💎, 🛒..." 
+                                       class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">២. ឈ្មោះតំណាង (ចំណងជើងប្រអប់)</label>
+                        <input type="text" id="new-box-title" placeholder="ឧ. ហាងបញ្ចូលហ្គេម VIP" 
+                               class="w-full bg-black/60 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">៣. ឈ្មោះក្រោម (ការពិពណ៌នាខ្លី)</label>
+                        <input type="text" id="new-box-subtitle" placeholder="ឧ. សេវាកម្មរហ័សទាន់ចិត្ត ២៤ ម៉ោង" 
+                               class="w-full bg-black/60 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">៤. ឈ្មោះក្រេឌីត (Credit Badge)</label>
+                        <input type="text" id="new-box-credit" placeholder="ឧ. Credit: SEYHA VIP" 
+                               class="w-full bg-black/60 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">៥. លីងវេបសាយ (បាំងឈ្មោះវេបសាយស្វ័យប្រវត្តិពេលភ្ញៀវបើក)</label>
+                        <input type="url" id="new-box-url" placeholder="https://example.com" 
+                               class="w-full bg-black/60 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+                    </div>
+
+                    <button onclick="saveNewAdminServiceBox()" 
+                            class="w-full py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 hover:brightness-110 active:scale-95 transition shadow-[0_0_20px_rgba(0,242,254,0.4)]">
+                        ➕ បញ្ចូលប្រអប់ទៅក្នុង «មុខងារទាំងអស់»
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-PANEL 2: 🚫 បិទម៉ឺនុយ -->
+            <div id="admin-sub-disable" class="hidden glass-3d rounded-[20px] p-5 border border-rose-500/40 space-y-3">
+                <div>
+                    <h3 class="text-sm font-extrabold text-rose-400 flex items-center gap-2">
+                        <span>🚫</span> គ្រប់គ្រងការបិទ/បើកម៉ឺនុយសេវាកម្ម
+                    </h3>
+                    <p class="text-[11px] text-slate-300 mt-0.5">ពេលចុច «បិទ» ប្រអប់នោះនឹងលោតសញ្ញាគ្រោះថ្នាក់ក្រហម «បិទបណ្ដោះអាសន្ន»</p>
+                </div>
+
+                <div id="admin-disable-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- SUB-PANEL 3: 💿 ដូររូប CD -->
+            <div id="admin-sub-cd" class="hidden glass-3d rounded-[20px] p-5 border border-amber-400/40 space-y-4">
+                <div>
+                    <h3 class="text-sm font-extrabold shine-text-ltr flex items-center gap-2">
+                        <span>💿</span> ដូររូប CD លើឆាកបើកឆាក (VS Intro)
+                    </h3>
+                    <p class="text-[11px] text-slate-300 mt-0.5">ជ្រើសរើសខាង TikTok ឬ YouTube ដើម្បីប្តូរដាក់រូបភាពថ្មីរបស់អ្នក</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="cd-side-tiktok" onclick="selectCdSide('tiktok')" 
+                            class="p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-500/20 text-center transition active:scale-95">
+                        <div class="text-xs font-extrabold text-cyan-300 mb-1">ខាងឆ្វេង</div>
+                        <div class="text-sm font-black text-white">TikTok Box</div>
+                    </button>
+
+                    <button id="cd-side-youtube" onclick="selectCdSide('youtube')" 
+                            class="p-3.5 rounded-2xl border-2 border-white/10 bg-white/5 text-center transition active:scale-95">
+                        <div class="text-xs font-extrabold text-rose-300 mb-1">ខាងស្តាំ</div>
+                        <div class="text-sm font-black text-white">YouTube Box</div>
+                    </button>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex flex-col items-center text-center gap-3">
+                    <div id="cd-current-preview" class="w-20 h-20 rounded-2xl bg-slate-900 border-2 border-amber-400/50 flex items-center justify-center overflow-hidden"></div>
+                    <label class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 font-extrabold text-xs cursor-pointer hover:brightness-110 active:scale-95 transition">
+                        📷 ជ្រើសរើសរូបភាពពីទូរសព្ទ / កុំព្យូទ័រ
+                        <input type="file" accept="image/*" onchange="handleCdIconUpload(event)" class="hidden">
+                    </label>
+                    <button onclick="resetCdIconToDefault()" class="text-[11px] text-slate-400 hover:text-rose-300 underline">
+                        ត្រឡប់ទៅរូបដើមវិញ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Customer Support Footer Card -->
+        <div class="glass-3d rounded-3xl p-4 mt-5">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold shine-text-ltr flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ក្រុមការងារបម្រើអតិថិជន 24/7
+                </h3>
+                <span class="text-[11px] text-slate-400">ឆ្លើយតបរហ័ស</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                មានបញ្ហាក្នុងការទាញយកវីដេអូ ឬ បទចម្រៀង? សូមទាក់ទងមកកាន់ Admin ដើម្បីទទួលបានជំនួយភ្លាមៗ។
+            </p>
+            <button onclick="showToast('កំពុងភ្ជាប់ទៅកាន់ Admin ផ្នែកបម្រើអតិថិជន...')" class="w-full py-2.5 px-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <span>💬</span> ឆាតជាមួយ Admin ផ្ទាល់
+            </button>
+        </div>
+    </main>
+
+    <!-- SPECIAL BOX MODAL ("ប្រអប់ពិសេស") -->
+    <div id="special-box-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="special-box-glow max-w-xs w-full">
+            <div class="glass-3d rounded-[20px] p-5 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-3xl">
+                    👑
+                </div>
+                <h3 class="text-base font-black shine-text-ltr">ប្រអប់ពិសេស VIP</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    មជ្ឈមណ្ឌលសេវាកម្មពិសេសសម្រាប់អតិថិជន ផ្ទៀងផ្ទាត់អ្នកចូលប្រើប្រាស់ពិតប្រាកដ និងដំណើរការល្បឿនលឿន។
+                </p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="closeSpecialBoxModal(); handleServiceCardClick('tiktok');" class="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold active:scale-95">
+                        ⚡ ទាញ TikTok
+                    </button>
+                    <button onclick="closeSpecialBoxModal(); handleServiceCardClick('youtube');" class="py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold active:scale-95">
+                        🔥 ទាញ YouTube
+                    </button>
+                </div>
+                <button onclick="closeSpecialBoxModal()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-extrabold text-white active:scale-95 transition">
+                    បិទផ្ទាំង
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MASKED IN-APP WEBSITE VIEWER MODAL (HIDES WEBSITE URL COMPLETELY) -->
+    <div id="masked-web-modal" class="fixed inset-0 z-50 hidden bg-[#04050a] flex flex-col">
+        <div class="glass-3d px-3.5 py-2.5 flex items-center justify-between border-b border-white/15 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div id="masked-modal-icon" class="w-9 h-9 rounded-xl bg-black/70 border border-cyan-400/40 flex items-center justify-center text-lg overflow-hidden shrink-0">
+                    🌐
+                </div>
+                <div class="min-w-0">
+                    <h3 id="masked-modal-title" class="text-xs sm:text-sm font-extrabold shine-text-ltr truncate">សេវាកម្ម VIP</h3>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="masked-modal-credit" class="text-[10px] text-amber-300 font-semibold truncate">ប្រព័ន្ធសុវត្ថិភាពផ្ទៃក្នុង</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeMaskedWebModal()" 
+                    class="px-3.5 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 active:scale-95 border border-rose-500/50 text-rose-200 text-xs font-extrabold flex items-center gap-1 shrink-0">
+                <span>✕</span> បិទ
+            </button>
+        </div>
+
+        <div class="relative flex-1 w-full bg-[#04050a]">
+            <iframe id="masked-web-iframe" src="about:blank" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+    </div>
+
+    <!-- UNAUTHORIZED ADMIN ACCESS POPUP MODAL -->
+    <div id="unauthorized-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-3d rounded-3xl p-6 max-w-xs w-full border-2 border-rose-500/70 text-center shadow-[0_0_40px_rgba(244,63,94,0.45)]">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center text-3xl text-rose-400">
+                🚫
+            </div>
+            <h3 class="text-lg font-extrabold text-rose-400 mb-1">អ្នកគ្មានសិទ្ធិចូលទេ</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                ម៉ឺនុយអតមីនត្រូវបានការពារដោយប្រព័ន្ធផ្ទៀងផ្ទាត់ ID គណនី Telegram ផ្ទាល់ខ្លួនប៉ុណ្ណោះ។
+            </p>
+            <div class="bg-black/50 rounded-xl py-2 px-3 mb-4 border border-white/10 text-[11px] text-slate-400">
+                ID បច្ចុប្បន្នរបស់អ្នក៖ <span id="unauth-detected-id" class="font-cyber text-rose-300 font-bold">មិនស្គាល់</span>
+            </div>
+            <button onclick="closeUnauthorizedModal()" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs active:scale-95 transition">
+                យល់ព្រម
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Non-blocking Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-3d rounded-2xl px-4 py-3 border border-amber-400/40 shadow-2xl flex items-center gap-3">
+            <span class="text-lg">🔥</span>
+            <p id="toast-message" class="text-xs font-medium text-white leading-snug"></p>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 0. ADMIN SECURITY ID & PERSISTENT APP STATE + VERIFIED VISITORS
+        // =========================================================
+        const AUTHORIZED_ADMIN_ID = '8730273904';
+        const STORAGE_KEY = 'seyha_miniapp_admin_state_v2';
+        const VISITORS_KEY = 'seyha_verified_visitors_v1';
+
+        const DEFAULT_TIKTOK_SVG = `
+            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#00f2fe" transform="translate(-1, -1)"/>
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#ff0050" transform="translate(1, 1)"/>
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#ffffff"/>
+            </svg>`;
+
+        const DEFAULT_YOUTUBE_SVG = `
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>`;
+
+        let appState = {
+            disabledMenus: {
+                tiktok: false,
+                youtube: false
+            },
+            cdIcons: {
+                tiktok: null,
+                youtube: null
+            },
+            customBoxes: []
+        };
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        disabledMenus: { tiktok: false, youtube: false, ...(parsed.disabledMenus || {}) },
+                        cdIcons: { tiktok: null, youtube: null, ...(parsed.cdIcons || {}) },
+                        customBoxes: Array.isArray(parsed.customBoxes) ? parsed.customBoxes : []
+                    };
+                }
+            } catch (e) {}
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                showToast('⚠️ ទំហំរូបភាពធំពេក សូមជ្រើសរើសរូបភាពតូចជាងនេះបន្តិច!');
+            }
+        }
+
+        // Verified Real & Active Visitor Counter (Day-keyed + Real Presence Heartbeat)
+        function initAndSyncVerifiedVisitors(userKey) {
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const presenceId = userKey || ('browser_' + (navigator.userAgent || '').length);
+
+            let record = { date: todayStr, verifiedIds: [presenceId], heartbeats: {} };
+            try {
+                const saved = JSON.parse(localStorage.getItem(VISITORS_KEY) || 'null');
+                if (saved && saved.date === todayStr) {
+                    record = saved;
+                }
+            } catch (e) {}
+
+            if (!record.verifiedIds.includes(presenceId)) {
+                record.verifiedIds.push(presenceId);
+            }
+            record.heartbeats = record.heartbeats || {};
+            record.heartbeats[presenceId] = Date.now();
+
+            // Prune heartbeats older than 45 seconds to reflect real active users
+            const cutoff = Date.now() - 45000;
+            let activeCount = 0;
+            for (const [k, ts] of Object.entries(record.heartbeats)) {
+                if (ts >= cutoff) {
+                    activeCount++;
+                } else {
+                    delete record.heartbeats[k];
+                }
+            }
+
+            try {
+                localStorage.setItem(VISITORS_KEY, JSON.stringify(record));
+            } catch (e) {}
+
+            document.getElementById('live-active-users-count').textContent = Math.max(1, activeCount);
+            document.getElementById('verified-today-users-count').textContent = Math.max(1, record.verifiedIds.length);
+        }
+
+        // =========================================================
+        // 1. MULTI-SERVER YOUTUBE & TIKTOK ENDPOINTS
+        // =========================================================
+        const CUSTOM_YT_API_ENDPOINTS = [];
+
+        const PIPED_NODES = [
+            'https://pipedapi.kavin.rocks',
+            'https://pipedapi.adminforge.de',
+            'https://api.piped.yt',
+            'https://pipedapi.in.projectsegfau.lt',
+            'https://piped-api.lunar.icu',
+            'https://pipedapi.leptons.xyz',
+            'https://pipedapi.r4fo.com',
+            'https://pipedapi-libre.kavin.rocks'
+        ];
+
+        const INVIDIOUS_NODES = [
+            'https://inv.nadeko.net',
+            'https://invidious.nerdvpn.de',
+            'https://iv.datura.network',
+            'https://invidious.privacyredirect.com',
+            'https://yt.artemislena.eu',
+            'https://invidious.fdn.fr'
+        ];
+
+        const COBALT_NODES = [
+            'https://api.cobalt.tools/',
+            'https://cobalt-api.meowing.de/',
+            'https://api.cobalt.directory/'
+        ];
+
+        // =========================================================
+        // 2. TELEGRAM WEBAPP & USER ID VERIFICATION
+        // =========================================================
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        let currentTelegramUserId = '';
+
+        function initTelegram() {
+            if (tg) {
+                tg.ready();
+                tg.expand();
+                try {
+                    tg.setHeaderColor('#04050a');
+                    tg.setBackgroundColor('#04050a');
+                } catch (e) {}
+
+                const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+                if (user) {
+                    currentTelegramUserId = String(user.id || '');
+                    const name = [user.first_name, user.last_name].filter(Boolean).join(' ');
+                    document.getElementById('tg-username').textContent = `សួស្តី ${name}!`;
+                    document.getElementById('tg-avatar').textContent = (user.first_name || 'U').charAt(0).toUpperCase();
+                }
+            }
+            initAndSyncVerifiedVisitors(currentTelegramUserId);
+        }
+
+        function handleAdminButtonClick() {
+            if (currentTelegramUserId === AUTHORIZED_ADMIN_ID) {
+                openAdminPanel();
+            } else {
+                document.getElementById('unauth-detected-id').textContent = currentTelegramUserId || 'មិនមែនគណនីអតមីន';
+                document.getElementById('unauthorized-modal').classList.remove('hidden');
+                if (tg && tg.HapticFeedback) {
+                    try { tg.HapticFeedback.notificationOccurred('error'); } catch (e) {}
+                }
+            }
+        }
+
+        function closeUnauthorizedModal() {
+            document.getElementById('unauthorized-modal').classList.add('hidden');
+        }
+
+        function openAdminPanel() {
+            document.getElementById('service-selection-hub').classList.add('hidden');
+            document.getElementById('all-features-new-page').classList.add('hidden');
+            document.getElementById('download-wizard-panel').classList.add('hidden');
+            document.getElementById('admin-control-panel').classList.remove('hidden');
+            switchAdminSubTab('add');
+            renderAdminDisableList();
+            updateCdPreviewBox();
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+            }
+        }
+
+        // =========================================================
+        // 3. SYNC UI ICONS, LOCK OVERLAYS & PAIRED ALL-FEATURES PAGE
+        // =========================================================
+        function syncAllDynamicUI() {
+            const tiktokHtml = appState.cdIcons.tiktok
+                ? `<img src="${appState.cdIcons.tiktok}" alt="TikTok" class="w-full h-full object-cover">`
+                : DEFAULT_TIKTOK_SVG;
+
+            const youtubeHtml = appState.cdIcons.youtube
+                ? `<img src="${appState.cdIcons.youtube}" alt="YouTube" class="w-full h-full object-cover">`
+                : DEFAULT_YOUTUBE_SVG;
+
+            document.getElementById('intro-tiktok-icon-wrap').innerHTML = tiktokHtml;
+            document.getElementById('home-tiktok-icon-wrap').innerHTML = tiktokHtml;
+
+            document.getElementById('intro-youtube-icon-wrap').innerHTML = youtubeHtml;
+            document.getElementById('home-youtube-icon-wrap').innerHTML = youtubeHtml;
+
+            const lockTk = document.getElementById('lock-overlay-home-tiktok');
+            const lockYt = document.getElementById('lock-overlay-home-youtube');
+            if (appState.disabledMenus.tiktok) lockTk.classList.remove('hidden');
+            else lockTk.classList.add('hidden');
+
+            if (appState.disabledMenus.youtube) lockYt.classList.remove('hidden');
+            else lockYt.classList.add('hidden');
+
+            renderAllFeaturesPairedGrid();
+        }
+
+        function renderAllFeaturesPairedGrid() {
+            const grid = document.getElementById('all-features-paired-grid');
+            const countBadge = document.getElementById('all-features-count');
+            if (!grid) return;
+
+            const totalCount = 2 + appState.customBoxes.length;
+            countBadge.textContent = totalCount;
+
+            const tiktokIcon = appState.cdIcons.tiktok
+                ? `<img src="${appState.cdIcons.tiktok}" class="w-full h-full object-cover">`
+                : DEFAULT_TIKTOK_SVG;
+
+            const youtubeIcon = appState.cdIcons.youtube
+                ? `<img src="${appState.cdIcons.youtube}" class="w-full h-full object-cover">`
+                : DEFAULT_YOUTUBE_SVG;
+
+            let html = `
+                <!-- Pair Row 1 - Item 1: TikTok -->
+                <div onclick="handleServiceCardClick('tiktok')" class="neon-border-box cursor-pointer active:scale-[0.97] transition relative">
+                    <div class="glass-3d rounded-[20px] p-3.5 flex flex-col items-center text-center h-full justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-black/80 border border-cyan-400/60 flex items-center justify-center overflow-hidden mb-2">
+                            ${tiktokIcon}
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-black shine-text-ltr">សេវាកម្ម TikTok</h3>
+                            <p class="text-[10px] text-slate-300 mt-0.5">MP4 HD • MP3</p>
+                        </div>
+                    </div>
+                    ${appState.disabledMenus.tiktok ? renderCompactLockHTML() : ''}
+                </div>
+
+                <!-- Pair Row 1 - Item 2: YouTube -->
+                <div onclick="handleServiceCardClick('youtube')" class="neon-border-box cursor-pointer active:scale-[0.97] transition relative">
+                    <div class="glass-3d rounded-[20px] p-3.5 flex flex-col items-center text-center h-full justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-rose-800 border border-red-400/60 flex items-center justify-center overflow-hidden mb-2">
+                            ${youtubeIcon}
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-black shine-text-ltr">សេវាកម្ម YouTube</h3>
+                            <p class="text-[10px] text-slate-300 mt-0.5">1080p • 4K • MP3</p>
+                        </div>
+                    </div>
+                    ${appState.disabledMenus.youtube ? renderCompactLockHTML() : ''}
+                </div>
+            `;
+
+            // Custom Boxes added by Admin (Automatically flows in paired horizontal rows of 2)
+            for (const box of appState.customBoxes) {
+                const isDisabled = !!appState.disabledMenus[box.id];
+                const iconInner = box.iconType === 'image'
+                    ? `<img src="${box.iconValue}" alt="${escapeHtml(box.title)}" class="w-full h-full object-cover">`
+                    : `<span class="text-2xl">${escapeHtml(box.iconValue || '🚀')}</span>`;
+
+                html += `
+                    <div onclick="handleCustomBoxClick('${box.id}')" class="neon-border-box cursor-pointer active:scale-[0.97] transition relative">
+                        <div class="glass-3d rounded-[20px] p-3.5 flex flex-col items-center text-center h-full justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-black/80 border border-amber-400/60 flex items-center justify-center overflow-hidden mb-2">
+                                ${iconInner}
+                            </div>
+                            <div class="w-full min-w-0">
+                                <h3 class="text-xs font-black shine-text-ltr truncate">${escapeHtml(box.title)}</h3>
+                                <p class="text-[10px] text-slate-300 truncate mt-0.5">${escapeHtml(box.subtitle || 'សេវាកម្ម VIP')}</p>
+                                ${box.credit ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold truncate max-w-full">${escapeHtml(box.credit)}</span>` : ''}
+                            </div>
+                        </div>
+                        ${isDisabled ? renderCompactLockHTML() : ''}
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function renderCompactLockHTML() {
+            return `
+                <div class="absolute inset-0 z-20 rounded-[20px] bg-slate-950/90 backdrop-blur-md border-2 border-rose-500/85 flex flex-col items-center justify-center text-center p-2">
+                    <div class="flex items-center gap-1 text-rose-500 mb-0.5">
+                        <span class="text-lg">⚠️</span>
+                        <span class="text-base font-black">❌</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-rose-400 leading-tight">បិទបណ្ដោះអាសន្ន</span>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // =========================================================
+        // 4. PAGE NAVIGATION & SERVICE CLICK HANDLERS
+        // =========================================================
+        function backToHomeHub() {
+            document.getElementById('all-features-new-page').classList.add('hidden');
+            document.getElementById('download-wizard-panel').classList.add('hidden');
+            document.getElementById('admin-control-panel').classList.add('hidden');
+            document.getElementById('service-selection-hub').classList.remove('hidden');
+        }
+
+        function openAllFeaturesNewPage() {
+            document.getElementById('service-selection-hub').classList.add('hidden');
+            document.getElementById('download-wizard-panel').classList.add('hidden');
+            document.getElementById('admin-control-panel').classList.add('hidden');
+            renderAllFeaturesPairedGrid();
+            document.getElementById('all-features-new-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openSpecialBoxModal() {
+            document.getElementById('special-box-modal').classList.remove('hidden');
+        }
+
+        function closeSpecialBoxModal() {
+            document.getElementById('special-box-modal').classList.add('hidden');
+        }
+
+        function handleServiceCardClick(service) {
+            if (appState.disabledMenus[service]) {
+                showToast('⚠️❌ សេវាកម្មនេះត្រូវបានបិទបណ្ដោះអាសន្នដោយអតមីន!');
+                if (tg && tg.HapticFeedback) {
+                    try { tg.HapticFeedback.notificationOccurred('warning'); } catch (e) {}
+                }
+                return;
+            }
+            openServicePanel(service);
+        }
+
+        function handleCustomBoxClick(boxId) {
+            if (appState.disabledMenus[boxId]) {
+                showToast('⚠️❌ មុខងារនេះត្រូវបានបិទបណ្ដោះអាសន្នដោយអតមីន!');
+                if (tg && tg.HapticFeedback) {
+                    try { tg.HapticFeedback.notificationOccurred('warning'); } catch (e) {}
+                }
+                return;
+            }
+            const box = appState.customBoxes.find(b => b.id === boxId);
+            if (!box || !box.url) {
+                showToast('⚠️ មិនទាន់មានតំណភ្ជាប់សម្រាប់ប្រអប់នេះទេ!');
+                return;
+            }
+
+            const modal = document.getElementById('masked-web-modal');
+            const iframe = document.getElementById('masked-web-iframe');
+            const titleEl = document.getElementById('masked-modal-title');
+            const creditEl = document.getElementById('masked-modal-credit');
+            const iconEl = document.getElementById('masked-modal-icon');
+
+            titleEl.textContent = box.title;
+            creditEl.textContent = box.credit || 'ប្រព័ន្ធសុវត្ថិភាពផ្ទៃក្នុង';
+            iconEl.innerHTML = box.iconType === 'image'
+                ? `<img src="${box.iconValue}" class="w-full h-full object-cover">`
+                : `<span>${escapeHtml(box.iconValue || '🚀')}</span>`;
+
+            let targetUrl = box.url.trim();
+            if (!/^https?:\/\//i.test(targetUrl)) {
+                targetUrl = 'https://' + targetUrl;
+            }
+
+            iframe.src = targetUrl;
+            modal.classList.remove('hidden');
+        }
+
+        function closeMaskedWebModal() {
+            const modal = document.getElementById('masked-web-modal');
+            const iframe = document.getElementById('masked-web-iframe');
+            iframe.src = 'about:blank';
+            modal.classList.add('hidden');
+        }
+
+        // =========================================================
+        // 5. ADMIN SUB-FEATURES: ADD BOX, DISABLE MENU, CHANGE CD ICON
+        // =========================================================
+        let tempNewBoxIconType = 'emoji';
+        let tempNewBoxIconValue = '🚀';
+        let selectedCdSide = 'tiktok';
+
+        function switchAdminSubTab(sub) {
+            const panels = ['add', 'disable', 'cd'];
+            panels.forEach(p => {
+                const el = document.getElementById(`admin-sub-${p}`);
+                const btn = document.getElementById(`admin-tab-${p}`);
+                if (p === sub) {
+                    el.classList.remove('hidden');
+                    btn.className = 'p-3 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-blue-600/30 border-2 border-cyan-400 text-center transition active:scale-95';
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = 'p-3 rounded-2xl bg-white/5 border-2 border-white/10 text-center transition active:scale-95';
+                }
+            });
+
+            if (sub === 'disable') renderAdminDisableList();
+            if (sub === 'cd') updateCdPreviewBox();
+        }
+
+        function handleNewBoxImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressImageToDataURL(file, 160, (dataUrl) => {
+                tempNewBoxIconType = 'image';
+                tempNewBoxIconValue = dataUrl;
+                document.getElementById('new-box-icon-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+            });
+        }
+
+        function handleNewBoxEmojiInput(val) {
+            if (val && val.trim()) {
+                tempNewBoxIconType = 'emoji';
+                tempNewBoxIconValue = val.trim();
+                document.getElementById('new-box-icon-preview').textContent = tempNewBoxIconValue;
+            }
+        }
+
+        function saveNewAdminServiceBox() {
+            const title = document.getElementById('new-box-title').value.trim();
+            const subtitle = document.getElementById('new-box-subtitle').value.trim();
+            const credit = document.getElementById('new-box-credit').value.trim();
+            const url = document.getElementById('new-box-url').value.trim();
+
+            if (!title) {
+                showToast('⚠️ សូមបញ្ចូលឈ្មោះតំណាង (ចំណងជើងប្រអប់)!');
+                return;
+            }
+            if (!url) {
+                showToast('⚠️ សូមបញ្ចូលលីងវេបសាយ!');
+                return;
+            }
+
+            const newBox = {
+                id: 'custom_' + Date.now(),
+                title: title,
+                subtitle: subtitle || 'សេវាកម្ម VIP',
+                credit: credit,
+                url: url,
+                iconType: tempNewBoxIconType,
+                iconValue: tempNewBoxIconValue
+            };
+
+            appState.customBoxes.push(newBox);
+            appState.disabledMenus[newBox.id] = false;
+            saveAppState();
+            syncAllDynamicUI();
+
+            document.getElementById('new-box-title').value = '';
+            document.getElementById('new-box-subtitle').value = '';
+            document.getElementById('new-box-credit').value = '';
+            document.getElementById('new-box-url').value = '';
+            document.getElementById('new-box-emoji-input').value = '';
+            tempNewBoxIconType = 'emoji';
+            tempNewBoxIconValue = '🚀';
+            document.getElementById('new-box-icon-preview').textContent = '🚀';
+
+            showToast('✅ បានបន្ថែមប្រអប់ថ្មីចូលក្នុង «មុខងារទាំងអស់» រួចរាល់!');
+        }
+
+        function renderAdminDisableList() {
+            const listEl = document.getElementById('admin-disable-list');
+            if (!listEl) return;
+
+            const allItems = [
+                { id: 'tiktok', title: 'សេវាកម្ម TikTok', isCustom: false },
+                { id: 'youtube', title: 'សេវាកម្ម YouTube', isCustom: false },
+                ...appState.customBoxes.map(b => ({ id: b.id, title: b.title, isCustom: true }))
+            ];
+
+            listEl.innerHTML = allItems.map(item => {
+                const isOff = !!appState.disabledMenus[item.id];
+                return `
+                    <div class="p-3.5 rounded-2xl bg-black/50 border ${isOff ? 'border-rose-500/70' : 'border-white/10'} flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-white truncate">${escapeHtml(item.title)}</div>
+                            <div class="text-[10px] ${isOff ? 'text-rose-400 font-bold' : 'text-emerald-400'}">
+                                ${isOff ? '⚠️❌ កំពុងបិទបណ្ដោះអាសន្ន' : '✅ កំពុងបើកដំណើរការ'}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="toggleServiceLock('${item.id}')" 
+                                    class="px-3 py-1.5 rounded-xl font-extrabold text-[11px] transition active:scale-95 ${isOff ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'}">
+                                ${isOff ? 'បើកវិញ' : 'បិទម៉ឺនុយ'}
+                            </button>
+                            ${item.isCustom ? `
+                                <button onclick="deleteCustomServiceBox('${item.id}')" title="លុបប្រអប់"
+                                        class="p-1.5 rounded-xl bg-white/10 hover:bg-rose-500/30 text-rose-300 text-xs">
+                                    🗑️
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleServiceLock(id) {
+            appState.disabledMenus[id] = !appState.disabledMenus[id];
+            saveAppState();
+            syncAllDynamicUI();
+            renderAdminDisableList();
+            showToast(appState.disabledMenus[id]
+                ? '⚠️❌ បានបិទម៉ឺនុយនេះបណ្ដោះអាសន្ន!'
+                : '✅ បានបើកដំណើរការម៉ឺនុយនេះឡើងវិញ!');
+        }
+
+        function deleteCustomServiceBox(id) {
+            appState.customBoxes = appState.customBoxes.filter(b => b.id !== id);
+            delete appState.disabledMenus[id];
+            saveAppState();
+            syncAllDynamicUI();
+            renderAdminDisableList();
+            showToast('🗑️ បានលុបប្រអប់សេវាកម្មរួចរាល់!');
+        }
+
+        function selectCdSide(side) {
+            selectedCdSide = side;
+            const btnTk = document.getElementById('cd-side-tiktok');
+            const btnYt = document.getElementById('cd-side-youtube');
+
+            if (side === 'tiktok') {
+                btnTk.className = 'p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-500/20 text-center transition active:scale-95';
+                btnYt.className = 'p-3.5 rounded-2xl border-2 border-white/10 bg-white/5 text-center transition active:scale-95';
+            } else {
+                btnYt.className = 'p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-500/20 text-center transition active:scale-95';
+                btnTk.className = 'p-3.5 rounded-2xl border-2 border-white/10 bg-white/5 text-center transition active:scale-95';
+            }
+            updateCdPreviewBox();
+        }
+
+        function updateCdPreviewBox() {
+            const box = document.getElementById('cd-current-preview');
+            if (!box) return;
+            const customImg = appState.cdIcons[selectedCdSide];
+            if (customImg) {
+                box.innerHTML = `<img src="${customImg}" class="w-full h-full object-cover">`;
+            } else {
+                box.innerHTML = selectedCdSide === 'tiktok' ? DEFAULT_TIKTOK_SVG : DEFAULT_YOUTUBE_SVG;
+            }
+        }
+
+        function handleCdIconUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressImageToDataURL(file, 200, (dataUrl) => {
+                appState.cdIcons[selectedCdSide] = dataUrl;
+                saveAppState();
+                syncAllDynamicUI();
+                updateCdPreviewBox();
+                showToast(`💿 បានប្តូររូប CD ខាង ${selectedCdSide === 'tiktok' ? 'TikTok' : 'YouTube'} រួចរាល់!`);
+            });
+        }
+
+        function resetCdIconToDefault() {
+            appState.cdIcons[selectedCdSide] = null;
+            saveAppState();
+            syncAllDynamicUI();
+            updateCdPreviewBox();
+            showToast('🔄 បានត្រឡប់ទៅរូបដើមវិញរួចរាល់!');
+        }
+
+        function compressImageToDataURL(file, maxSize, callback) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxSize) {
+                        h = Math.round((h * maxSize) / w);
+                        w = maxSize;
+                    } else if (h > maxSize) {
+                        w = Math.round((w * maxSize) / h);
+                        h = maxSize;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/webp', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // =========================================================
+        // 6. THREE.JS 3D SPACE, PLANETS, STARS & ALIEN UFO BACKGROUND
+        // =========================================================
+        function init3DSpaceBackground() {
+            const canvas = document.getElementById('space-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x04050a, 0.012);
+
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 2, 26);
+
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const ambientLight = new THREE.AmbientLight(0x505c96, 1.45);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.PointLight(0xffd27d, 2.8, 120);
+            sunLight.position.set(18, 14, 15);
+            scene.add(sunLight);
+
+            const neonRimLight = new THREE.PointLight(0x00f2fe, 2.2, 95);
+            neonRimLight.position.set(-18, -10, 12);
+            scene.add(neonRimLight);
+
+            const starGeo = new THREE.BufferGeometry();
+            const starCount = 1700;
+            const starPositions = new Float32Array(starCount * 3);
+            const starColors = new Float32Array(starCount * 3);
+            const palette = [new THREE.Color(0xffffff), new THREE.Color(0x00f2fe), new THREE.Color(0xffd700), new THREE.Color(0xff6b9d)];
+
+            for (let i = 0; i < starCount; i++) {
+                starPositions[i * 3] = (Math.random() - 0.5) * 160;
+                starPositions[i * 3 + 1] = (Math.random() - 0.5) * 160;
+                starPositions[i * 3 + 2] = (Math.random() - 0.5) * 140 - 20;
+                const col = palette[Math.floor(Math.random() * palette.length)];
+                starColors[i * 3] = col.r;
+                starColors[i * 3 + 1] = col.g;
+                starColors[i * 3 + 2] = col.b;
+            }
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+            const starMat = new THREE.PointsMaterial({ size: 0.36, vertexColors: true, transparent: true, opacity: 0.92 });
+            const starField = new THREE.Points(starGeo, starMat);
+            scene.add(starField);
+
+            const planetGroup1 = new THREE.Group();
+            const planet1Geo = new THREE.SphereGeometry(3.4, 32, 32);
+            const planet1Mat = new THREE.MeshStandardMaterial({
+                color: 0x38bdf8,
+                emissive: 0x0c2d6b,
+                roughness: 0.42,
+                metalness: 0.22
+            });
+            const planet1 = new THREE.Mesh(planet1Geo, planet1Mat);
+            planetGroup1.add(planet1);
+
+            const ringGeo = new THREE.RingGeometry(4.3, 6.4, 48);
+            const ringMat = new THREE.MeshBasicMaterial({
+                color: 0x38bdf8,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.42
+            });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = Math.PI / 2.6;
+            ring.rotation.y = 0.25;
+            planetGroup1.add(ring);
+            planetGroup1.position.set(11, 9, -16);
+            scene.add(planetGroup1);
+
+            const planet2Geo = new THREE.SphereGeometry(2.5, 32, 32);
+            const planet2Mat = new THREE.MeshStandardMaterial({
+                color: 0xfbbf24,
+                emissive: 0x7c2d12,
+                roughness: 0.55,
+                metalness: 0.18
+            });
+            const planet2 = new THREE.Mesh(planet2Geo, planet2Mat);
+            planet2.position.set(-11, -8, -14);
+            scene.add(planet2);
+
+            const ufoGroup = new THREE.Group();
+            const saucerGeo = new THREE.CylinderGeometry(1.1, 2.5, 0.55, 32);
+            const saucerMat = new THREE.MeshStandardMaterial({
+                color: 0xcbd5e1,
+                metalness: 0.85,
+                roughness: 0.2
+            });
+            const saucer = new THREE.Mesh(saucerGeo, saucerMat);
+            ufoGroup.add(saucer);
+
+            const domeGeo = new THREE.SphereGeometry(1.05, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+            const domeMat = new THREE.MeshStandardMaterial({
+                color: 0x10b981,
+                emissive: 0x059669,
+                emissiveIntensity: 0.85,
+                transparent: true,
+                opacity: 0.85
+            });
+            const dome = new THREE.Mesh(domeGeo, domeMat);
+            dome.position.y = 0.25;
+            ufoGroup.add(dome);
+
+            const rimRingGeo = new THREE.TorusGeometry(2.45, 0.08, 12, 36);
+            const rimRingMat = new THREE.MeshBasicMaterial({ color: 0x00ffaa });
+            const rimRing = new THREE.Mesh(rimRingGeo, rimRingMat);
+            rimRing.rotation.x = Math.PI / 2;
+            ufoGroup.add(rimRing);
+
+            const beamGeo = new THREE.ConeGeometry(1.8, 3.8, 24, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: 0x34d399,
+                transparent: true,
+                opacity: 0.15,
+                side: THREE.DoubleSide
+            });
+            const beam = new THREE.Mesh(beamGeo, beamMat);
+            beam.position.y = -2.1;
+            ufoGroup.add(beam);
+
+            ufoGroup.position.set(-7, 6.5, -6);
+            ufoGroup.rotation.z = -0.18;
+            scene.add(ufoGroup);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            let clock = new THREE.Clock();
+            function animateSpace() {
+                requestAnimationFrame(animateSpace);
+                const t = clock.getElapsedTime();
+
+                starField.rotation.y = t * 0.025;
+                starField.rotation.x = Math.sin(t * 0.05) * 0.06;
+
+                planetGroup1.rotation.y = t * 0.18;
+                planet2.rotation.y = -t * 0.22;
+
+                ufoGroup.position.x = Math.sin(t * 0.45) * 8.5;
+                ufoGroup.position.y = 5.5 + Math.cos(t * 0.9) * 1.4;
+                ufoGroup.position.z = -7 + Math.cos(t * 0.45) * 4.5;
+                ufoGroup.rotation.y = t * 1.4;
+                ufoGroup.rotation.z = Math.sin(t * 0.6) * 0.2;
+
+                renderer.render(scene, camera);
+            }
+            animateSpace();
+        }
+
+        // =========================================================
+        // 7. LIVE NETWORK MONITOR (4G/5G, SPEED & PING)
+        // =========================================================
+        function updateNetworkMonitor() {
+            const typeBadge = document.getElementById('net-type-badge');
+            const statusText = document.getElementById('net-status-text');
+            const speedEl = document.getElementById('net-speed');
+            const pingEl = document.getElementById('net-ping');
+            const pulseDot = document.getElementById('net-pulse-dot');
+
+            if (!navigator.onLine) {
+                typeBadge.textContent = 'OFF';
+                typeBadge.className = 'font-cyber text-xs font-extrabold px-1.5 py-0.5 rounded bg-rose-600 text-white';
+                statusText.textContent = 'ដាច់ការតភ្ជាប់អ៊ីនធឺណិត';
+                statusText.className = 'text-[10px] text-rose-400 font-medium mt-0.5';
+                speedEl.textContent = '0.0';
+                pingEl.textContent = '--';
+                pulseDot.className = 'absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500';
+                return;
+            }
+
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            let netLabel = '5G';
+            let baseSpeed = 64.5;
+            let basePing = 22;
+
+            if (conn && conn.effectiveType) {
+                const eff = conn.effectiveType.toLowerCase();
+                if (eff === '4g') {
+                    netLabel = (conn.downlink && conn.downlink >= 20) ? '5G' : '4G+';
+                    baseSpeed = conn.downlink ? Math.max(18.5, conn.downlink * 4.2) : 48.5;
+                    basePing = conn.rtt || 24;
+                } else if (eff === '3g') {
+                    netLabel = '3G';
+                    baseSpeed = 6.4;
+                    basePing = 78;
+                } else {
+                    netLabel = '2G';
+                    baseSpeed = 1.2;
+                    basePing = 160;
+                }
+            }
+
+            const jitterSpeed = (baseSpeed + (Math.random() * 6.4 - 3.2)).toFixed(1);
+            const jitterPing = Math.max(12, Math.round(basePing + (Math.random() * 8 - 4)));
+
+            typeBadge.textContent = netLabel;
+            typeBadge.className = 'font-cyber text-xs font-extrabold px-1.5 py-0.5 rounded bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm';
+            statusText.textContent = 'តភ្ជាប់រួចរាល់ • ល្បឿនល្អ';
+            statusText.className = 'text-[10px] text-emerald-400 font-medium mt-0.5';
+            speedEl.textContent = jitterSpeed;
+            pingEl.textContent = jitterPing;
+            pulseDot.className = 'absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+        }
+
+        // =========================================================
+        // 8. GOLDEN FIRE EMBER PARTICLE EFFECT FOR "VS"
+        // =========================================================
+        let emberAnimId = null;
+        function startFireEmbers() {
+            const canvas = document.getElementById('fire-embers-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = 160;
+            canvas.height = 160;
+
+            const particles = Array.from({ length: 28 }, () => ({
+                x: 80 + (Math.random() - 0.5) * 44,
+                y: 95 + Math.random() * 25,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: -(1.2 + Math.random() * 2.2),
+                size: 1.5 + Math.random() * 2.8,
+                alpha: 0.7 + Math.random() * 0.3,
+                color: Math.random() > 0.35 ? '#ffd700' : '#ff6a00'
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= 0.015;
+                    if (p.alpha <= 0 || p.y < 15) {
+                        p.x = 80 + (Math.random() - 0.5) * 44;
+                        p.y = 100 + Math.random() * 20;
+                        p.alpha = 0.95;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#ff9500';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                emberAnimId = requestAnimationFrame(draw);
+            }
+            if (emberAnimId) cancelAnimationFrame(emberAnimId);
+            draw();
+        }
+
+        // =========================================================
+        // 9. INTRO SEQUENCE
+        // =========================================================
+        let introTimers = [];
+        let progressInterval = null;
+
+        function clearIntroTimers() {
+            introTimers.forEach(t => clearTimeout(t));
+            introTimers = [];
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
+            }
+        }
+
+        function runIntroSequence() {
+            clearIntroTimers();
+
+            const introScreen = document.getElementById('intro-screen');
+            const mainApp = document.getElementById('main-app');
+            const tiktokBox = document.getElementById('tiktok-intro-box');
+            const youtubeBox = document.getElementById('youtube-intro-box');
+            const vsBadge = document.getElementById('vs-center-badge');
+            const clashRing = document.getElementById('clash-ring');
+            const loadingPanel = document.getElementById('loading-panel');
+            const barFill = document.getElementById('loading-bar-fill');
+            const percentEl = document.getElementById('loading-percent');
+            const statusLabel = document.getElementById('loading-status-label');
+
+            introScreen.classList.remove('hidden', 'opacity-0');
+            mainApp.classList.add('hidden', 'opacity-0');
+            tiktokBox.className = 'tiktok-box-initial w-24 h-24 sm:w-28 sm:h-28 rounded-3xl glass-3d flex flex-col items-center justify-center relative border-2 border-cyan-400/60 shadow-[0_0_25px_rgba(0,242,254,0.45)]';
+            youtubeBox.className = 'youtube-box-initial w-24 h-24 sm:w-28 sm:h-28 rounded-3xl glass-3d flex flex-col items-center justify-center relative border-2 border-red-500/70 shadow-[0_0_25px_rgba(255,0,51,0.45)]';
+            vsBadge.classList.remove('spinning-box');
+            clashRing.classList.add('opacity-0');
+            clashRing.classList.remove('spinning-ring');
+            loadingPanel.classList.add('opacity-0');
+            barFill.style.width = '0%';
+            percentEl.textContent = '0%';
+
+            startFireEmbers();
+
+            introTimers.push(setTimeout(() => {
+                tiktokBox.classList.add('tiktok-box-center');
+            }, 650));
+
+            introTimers.push(setTimeout(() => {
+                youtubeBox.classList.add('youtube-box-center');
+            }, 1150));
+
+            introTimers.push(setTimeout(() => {
+                tiktokBox.classList.add('spinning-box');
+                youtubeBox.classList.add('spinning-box');
+                vsBadge.classList.add('spinning-box');
+                clashRing.classList.remove('opacity-0');
+                clashRing.classList.add('spinning-ring');
+                loadingPanel.classList.remove('opacity-0');
+
+                let pct = 0;
+                progressInterval = setInterval(() => {
+                    pct += 2;
+                    if (pct > 100) pct = 100;
+                    barFill.style.width = `${pct}%`;
+                    percentEl.textContent = `${pct}%`;
+
+                    if (pct < 40) {
+                        statusLabel.textContent = 'កំពុងភ្ជាប់ប្រព័ន្ធ TikTok & YouTube...';
+                    } else if (pct < 85) {
+                        statusLabel.textContent = 'កំពុងផ្ទៀងផ្ទាត់ល្បឿនអ៊ីនធឺណិត...';
+                    } else {
+                        statusLabel.textContent = 'រួចរាល់ 100%! កំពុងចូលគេហទំព័រ...';
+                    }
+
+                    if (pct >= 100) {
+                        clearInterval(progressInterval);
+                        progressInterval = null;
+                        introTimers.push(setTimeout(() => {
+                            introScreen.classList.add('opacity-0');
+                            mainApp.classList.remove('hidden');
+                            requestAnimationFrame(() => mainApp.classList.remove('opacity-0'));
+                            introTimers.push(setTimeout(() => {
+                                introScreen.classList.add('hidden');
+                            }, 700));
+                        }, 300));
+                    }
+                }, 35);
+            }, 1850));
+        }
+
+        function replayIntro() {
+            runIntroSequence();
+        }
+
+        // =========================================================
+        // 10. STEP-BY-STEP REAL DOWNLOAD WIZARD (TIKTOK & YOUTUBE)
+        // =========================================================
+        let activeService = 'tiktok';
+        let selectedMediaFormat = 'video';
+        let preparedDirectExternalUrl = null;
+        let preparedDownloadFilename = 'media_download.mp4';
+        let activeStepInterval = null;
+
+        function openServicePanel(service) {
+            activeService = service;
+            document.getElementById('service-selection-hub').classList.add('hidden');
+            document.getElementById('all-features-new-page').classList.add('hidden');
+            document.getElementById('admin-control-panel').classList.add('hidden');
+            document.getElementById('download-wizard-panel').classList.remove('hidden');
+
+            const badge = document.getElementById('wizard-service-badge');
+            const input = document.getElementById('video-url-input');
+
+            if (service === 'tiktok') {
+                badge.className = 'flex items-center gap-2 font-bold text-sm text-cyan-300';
+                badge.innerHTML = '<span>⚡</span> <span>សេវាកម្ម TikTok</span>';
+                input.placeholder = 'ឧ. https://vm.tiktok.com/... ឬ https://www.tiktok.com/...';
+            } else {
+                badge.className = 'flex items-center gap-2 font-bold text-sm text-rose-400';
+                badge.innerHTML = '<span>🔥</span> <span>សេវាកម្ម YouTube</span>';
+                input.placeholder = 'ឧ. https://youtu.be/... ឬ https://www.youtube.com/watch?v=...';
+            }
+
+            input.value = '';
+            handleLinkInputChange();
+            document.getElementById('step-1-link-card').classList.remove('hidden');
+            document.getElementById('step-2-format-card').classList.add('hidden');
+            document.getElementById('step-3-processing-card').classList.add('hidden');
+            document.getElementById('step-4-result-card').classList.add('hidden');
+            selectMediaFormat('video');
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
+            }
+        }
+
+        function cancelAndBackToHub() {
+            if (activeStepInterval) {
+                clearInterval(activeStepInterval);
+                activeStepInterval = null;
+            }
+            document.getElementById('video-url-input').value = '';
+            handleLinkInputChange();
+            backToHomeHub();
+        }
+
+        function handleLinkInputChange() {
+            const val = document.getElementById('video-url-input').value.trim();
+            const btnContinue = document.getElementById('btn-step1-continue');
+
+            if (val.length > 5 && (val.startsWith('http://') || val.startsWith('https://') || val.includes('.'))) {
+                btnContinue.disabled = false;
+                btnContinue.className = 'py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-slate-950 hover:brightness-110 active:scale-95 shadow-[0_0_18px_rgba(255,193,7,0.45)] cursor-pointer transition-all';
+            } else {
+                btnContinue.disabled = true;
+                btnContinue.className = 'py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-slate-700/60 text-slate-400 border border-white/10 cursor-not-allowed transition-all';
+                document.getElementById('step-2-format-card').classList.add('hidden');
+                document.getElementById('step-3-processing-card').classList.add('hidden');
+                document.getElementById('step-4-result-card').classList.add('hidden');
+            }
+        }
+
+        async function autoPasteLinkFromClipboard() {
+            const inputEl = document.getElementById('video-url-input');
+            inputEl.focus();
+
+            const supportsTgClipboard = tg &&
+                typeof tg.readTextFromClipboard === 'function' &&
+                (typeof tg.isVersionAtLeast === 'function' ? tg.isVersionAtLeast('6.4') : false);
+
+            if (supportsTgClipboard) {
+                try {
+                    tg.readTextFromClipboard((clipText) => {
+                        if (clipText && clipText.trim()) {
+                            inputEl.value = clipText.trim();
+                            handleLinkInputChange();
+                            showToast('⚡ បានដាក់តំណភ្ជាប់ដោយស្វ័យប្រវត្តិរួចរាល់!');
+                        } else {
+                            fallbackDesktopPaste(inputEl);
+                        }
+                    });
+                    return;
+                } catch (e) {}
+            }
+
+            fallbackDesktopPaste(inputEl);
+        }
+
+        async function fallbackDesktopPaste(inputEl) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text && text.trim()) {
+                        inputEl.value = text.trim();
+                        handleLinkInputChange();
+                        showToast('⚡ បានដាក់តំណភ្ជាប់ដោយស្វ័យប្រវត្តិរួចរាល់!');
+                        return;
+                    }
+                }
+            } catch (err) {}
+
+            try {
+                inputEl.select();
+                const pasted = document.execCommand('paste');
+                if (pasted && inputEl.value.trim()) {
+                    handleLinkInputChange();
+                    showToast('⚡ បានដាក់តំណភ្ជាប់ដោយស្វ័យប្រវត្តិរួចរាល់!');
+                    return;
+                }
+            } catch (e) {}
+
+            showToast('💻 សូមចុច Ctrl + V (ឬ Cmd + V) ដើម្បីដាក់លីងនៅលើកុំព្យូទ័រ!');
+        }
+
+        function goToFormatSelection() {
+            const step2 = document.getElementById('step-2-format-card');
+            step2.classList.remove('hidden');
+            document.getElementById('step-3-processing-card').classList.add('hidden');
+            document.getElementById('step-4-result-card').classList.add('hidden');
+            step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        }
+
+        function selectMediaFormat(fmt) {
+            selectedMediaFormat = fmt;
+            const optVideo = document.getElementById('opt-video');
+            const optAudio = document.getElementById('opt-audio');
+
+            if (fmt === 'video') {
+                optVideo.className = 'p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-500/20 text-left transition-all active:scale-95 shadow-[0_0_18px_rgba(0,242,254,0.25)]';
+                optAudio.className = 'p-4 rounded-2xl border-2 border-white/10 bg-white/5 hover:bg-white/10 text-left transition-all active:scale-95';
+            } else {
+                optAudio.className = 'p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/20 text-left transition-all active:scale-95 shadow-[0_0_18px_rgba(255,193,7,0.25)]';
+                optVideo.className = 'p-4 rounded-2xl border-2 border-white/10 bg-white/5 hover:bg-white/10 text-left transition-all active:scale-95';
+            }
+        }
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 7500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { ...options, signal: controller.signal });
+                clearTimeout(timer);
+                return res;
+            } catch (err) {
+                clearTimeout(timer);
+                throw err;
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([0-9A-Za-z_-]{11})/,
+                /[?&]v=([0-9A-Za-z_-]{11})/
+            ];
+            for (const regex of patterns) {
+                const match = url.match(regex);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        function makeSafeFilename(title, ext) {
+            const clean = (title || 'Media')
+                .replace(/[\\/:*?"<>|]/g, '')
+                .replace(/\s+/g, '_')
+                .slice(0, 45);
+            return `${clean || 'Download'}.${ext}`;
+        }
+
+        async function startSegmentedProcessing() {
+            const url = document.getElementById('video-url-input').value.trim();
+            if (!url) return;
+
+            if (activeStepInterval) {
+                clearInterval(activeStepInterval);
+                activeStepInterval = null;
+            }
+
+            const step3 = document.getElementById('step-3-processing-card');
+            const step4 = document.getElementById('step-4-result-card');
+            const barContainer = document.getElementById('segmented-bar-container');
+            const percentText = document.getElementById('process-percent-text');
+            const stepTitle = document.getElementById('process-step-title');
+            const stepSub = document.getElementById('process-step-sub');
+
+            step4.classList.add('hidden');
+            step3.classList.remove('hidden');
+            step3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            const totalSegments = 12;
+            barContainer.innerHTML = '';
+            for (let i = 0; i < totalSegments; i++) {
+                const seg = document.createElement('div');
+                seg.className = 'h-full rounded bg-white/10 transition-all duration-200';
+                barContainer.appendChild(seg);
+            }
+
+            const segments = barContainer.children;
+            let currentSeg = 0;
+            let fetchCompleted = false;
+            let fetchResult = null;
+
+            fetchRealMediaStream(url, activeService, selectedMediaFormat).then(res => {
+                fetchResult = res;
+                fetchCompleted = true;
+            });
+
+            activeStepInterval = setInterval(() => {
+                if (currentSeg < 10 || (fetchCompleted && currentSeg < totalSegments)) {
+                    segments[currentSeg].classList.remove('bg-white/10');
+                    segments[currentSeg].classList.add('segment-active');
+                    currentSeg++;
+                    const pct = Math.round((currentSeg / totalSegments) * 100);
+                    percentText.textContent = `${pct}%`;
+
+                    if (currentSeg <= 4) {
+                        stepTitle.textContent = 'កំពុងវិលដំណើរការមួយកាំៗ (១/៣)...';
+                        stepSub.textContent = 'កំពុងភ្ជាប់ទៅកាន់ Server ជាច្រើនច្រកព្រមគ្នា...';
+                    } else if (currentSeg <= 8) {
+                        stepTitle.textContent = 'កំពុងវិលដំណើរការមួយកាំៗ (២/៣)...';
+                        stepSub.textContent = selectedMediaFormat === 'video'
+                            ? 'កំពុងស្វែងរកច្រកវីដេអូ MP4 ដែលលឿនបំផុត...'
+                            : 'កំពុងស្វែងរកច្រកបទចម្រៀង MP3 / M4A ដែលលឿនបំផុត...';
+                    } else {
+                        stepTitle.textContent = 'កំពុងវិលដំណើរការមួយកាំៗ (៣/៣)...';
+                        stepSub.textContent = 'កំពុងរៀបចំឯកសារពិតសម្រាប់ទាញយក...';
+                    }
+
+                    if (tg && tg.HapticFeedback) {
+                        try { tg.HapticFeedback.selectionChanged(); } catch (e) {}
+                    }
+                } else if (fetchCompleted && currentSeg >= totalSegments) {
+                    clearInterval(activeStepInterval);
+                    activeStepInterval = null;
+                    renderCompletedMediaCard(fetchResult);
+                }
+            }, 220);
+        }
+
+        async function fetchRealMediaStream(inputUrl, service, format) {
+            preparedDirectExternalUrl = null;
+
+            if (service === 'tiktok') {
+                if (!inputUrl.includes('tiktok.com')) {
+                    return {
+                        success: false,
+                        errorMsg: 'តំណភ្ជាប់នេះមិនមែនជាលីង TikTok ត្រឹមត្រូវទេ! សូមពិនិត្យម្តងទៀត។'
+                    };
+                }
+                const tiktokEndpoints = [
+                    `https://www.tikwm.com/api/?url=${encodeURIComponent(inputUrl)}`
+                ];
+                for (const ep of tiktokEndpoints) {
+                    try {
+                        const res = await fetchWithTimeout(ep, {}, 8500);
+                        const json = await res.json();
+                        if (json && json.code === 0 && json.data) {
+                            const directUrl = format === 'video' ? (json.data.hdplay || json.data.play) : json.data.music;
+                            if (directUrl) {
+                                const title = json.data.title || 'វីដេអូ TikTok គ្មាន Logo';
+                                preparedDirectExternalUrl = directUrl;
+                                preparedDownloadFilename = makeSafeFilename(title, format === 'video' ? 'mp4' : 'mp3');
+                                return {
+                                    success: true,
+                                    title: title,
+                                    url: directUrl,
+                                    thumbnail: json.data.cover || null,
+                                    type: format,
+                                    ext: format === 'video' ? 'MP4 HD' : 'MP3 AUDIO'
+                                };
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                return {
+                    success: false,
+                    errorMsg: 'មិនអាចទាញទិន្នន័យពី TikTok បានទេនៅពេលនេះ (វីដេអូអាចជា Private ឬ Server រវល់)។'
+                };
+            }
+
+            if (service === 'youtube') {
+                const videoId = extractYouTubeId(inputUrl);
+                if (!videoId) {
+                    return {
+                        success: false,
+                        errorMsg: 'តំណភ្ជាប់ YouTube មិនត្រឹមត្រូវទេ! សូមដាក់លីងវីដេអូ YouTube ឬ Shorts ឱ្យបានត្រឹមត្រូវ។'
+                    };
+                }
+
+                const cleanYtUrl = `https://www.youtube.com/watch?v=${videoId}`;
+                const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+                let ytTitle = 'វីដេអូ YouTube';
+
+                const titlePromise = fetchWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(cleanYtUrl)}`, {}, 4000)
+                    .then(r => r.json())
+                    .then(d => { if (d && d.title) ytTitle = d.title; })
+                    .catch(() => {});
+
+                const customPromises = (CUSTOM_YT_API_ENDPOINTS || []).map(async (baseUrl) => {
+                    const sep = baseUrl.includes('?') ? '&' : '?';
+                    const res = await fetchWithTimeout(`${baseUrl}${sep}url=${encodeURIComponent(cleanYtUrl)}&id=${videoId}&type=${format}`, {}, 8000);
+                    if (!res.ok) throw new Error('Custom API failed');
+                    const data = await res.json();
+                    if (!data || !data.url) throw new Error('No url from custom API');
+                    return {
+                        title: data.title || ytTitle,
+                        url: data.url,
+                        thumbnail: data.thumbnail || thumbnailUrl,
+                        extLabel: format === 'video' ? 'MP4 HD' : 'MP3 AUDIO',
+                        fileExt: format === 'video' ? 'mp4' : 'mp3'
+                    };
+                });
+
+                const pipedPromises = PIPED_NODES.map(async (node) => {
+                    const res = await fetchWithTimeout(`${node}/streams/${videoId}`, {}, 7500);
+                    if (!res.ok) throw new Error('Piped failed');
+                    const data = await res.json();
+                    if (!data || data.error) throw new Error('Piped stream error');
+
+                    if (format === 'audio') {
+                        if (!Array.isArray(data.audioStreams) || data.audioStreams.length === 0) throw new Error('No piped audio');
+                        const m4aStreams = data.audioStreams.filter(s => s.url && (s.mimeType || '').includes('mp4'));
+                        const pool = m4aStreams.length > 0 ? m4aStreams : data.audioStreams.filter(s => s.url);
+                        pool.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+                        if (!pool[0] || !pool[0].url) throw new Error('No piped audio url');
+
+                        return {
+                            title: data.title || ytTitle,
+                            url: pool[0].url,
+                            thumbnail: data.thumbnailUrl || thumbnailUrl,
+                            extLabel: 'MP3 / M4A AUDIO',
+                            fileExt: 'm4a'
+                        };
+                    } else {
+                        if (!Array.isArray(data.videoStreams) || data.videoStreams.length === 0) throw new Error('No piped video');
+                        const muxedMp4 = data.videoStreams.filter(
+                            s => !s.videoOnly && s.url && ((s.format || '').toUpperCase() === 'MPEG_4' || (s.mimeType || '').includes('mp4'))
+                        );
+                        muxedMp4.sort((a, b) => (parseInt(b.quality) || 0) - (parseInt(a.quality) || 0));
+
+                        const fallbackMuxed = data.videoStreams.filter(s => !s.videoOnly && s.url);
+                        const chosen = muxedMp4[0] || fallbackMuxed[0];
+                        if (!chosen || !chosen.url) throw new Error('No piped muxed url');
+
+                        return {
+                            title: data.title || ytTitle,
+                            url: chosen.url,
+                            thumbnail: data.thumbnailUrl || thumbnailUrl,
+                            extLabel: `MP4 ${chosen.quality || 'HD'}`,
+                            fileExt: 'mp4'
+                        };
+                    }
+                });
+
+                const invidiousPromises = INVIDIOUS_NODES.map(async (node) => {
+                    const res = await fetchWithTimeout(`${node}/api/v1/videos/${videoId}`, {}, 7500);
+                    if (!res.ok) throw new Error('Invidious failed');
+                    const data = await res.json();
+                    if (!data) throw new Error('Empty invidious data');
+
+                    if (format === 'audio') {
+                        const adaptive = Array.isArray(data.adaptiveFormats) ? data.adaptiveFormats : [];
+                        const audios = adaptive.filter(f => f.url && (f.type || '').includes('audio/mp4'));
+                        audios.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+                        if (!audios[0] || !audios[0].url) throw new Error('No invidious audio');
+                        return {
+                            title: data.title || ytTitle,
+                            url: audios[0].url,
+                            thumbnail: thumbnailUrl,
+                            extLabel: 'MP3 / M4A AUDIO',
+                            fileExt: 'm4a'
+                        };
+                    } else {
+                        const formats = Array.isArray(data.formatStreams) ? data.formatStreams : [];
+                        const mp4s = formats.filter(f => f.url && (f.container === 'mp4' || (f.type || '').includes('video/mp4')));
+                        if (!mp4s[0] || !mp4s[0].url) throw new Error('No invidious mp4');
+                        return {
+                            title: data.title || ytTitle,
+                            url: mp4s[0].url,
+                            thumbnail: thumbnailUrl,
+                            extLabel: `MP4 ${mp4s[0].qualityLabel || 'HD'}`,
+                            fileExt: 'mp4'
+                        };
+                    }
+                });
+
+                const cobaltPromises = COBALT_NODES.map(async (node) => {
+                    const res = await fetchWithTimeout(node, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            url: cleanYtUrl,
+                            downloadMode: format === 'audio' ? 'audio' : 'auto',
+                            audioFormat: 'mp3',
+                            videoQuality: '720'
+                        })
+                    }, 7500);
+                    if (!res.ok) throw new Error('Cobalt failed');
+                    const cData = await res.json();
+                    if (!cData || !cData.url) throw new Error('No cobalt url');
+                    return {
+                        title: ytTitle,
+                        url: cData.url,
+                        thumbnail: thumbnailUrl,
+                        extLabel: format === 'video' ? 'MP4 HD' : 'MP3 AUDIO',
+                        fileExt: format === 'video' ? 'mp4' : 'mp3'
+                    };
+                });
+
+                try {
+                    await titlePromise;
+                    const allPortals = [...customPromises, ...pipedPromises, ...invidiousPromises, ...cobaltPromises];
+                    const winner = await Promise.any(allPortals);
+                    if (winner && winner.url) {
+                        preparedDirectExternalUrl = winner.url;
+                        preparedDownloadFilename = makeSafeFilename(winner.title || ytTitle, winner.fileExt);
+                        return {
+                            success: true,
+                            title: winner.title || ytTitle,
+                            url: winner.url,
+                            thumbnail: winner.thumbnail || thumbnailUrl,
+                            type: format,
+                            ext: winner.extLabel
+                        };
+                    }
+                } catch (allNodesFailed) {}
+
+                await titlePromise;
+                return {
+                    success: false,
+                    title: ytTitle,
+                    thumbnail: thumbnailUrl,
+                    errorMsg: 'Server ទាញយក YouTube ជាច្រើនច្រកកំពុងមមាញឹកខ្លាំងនៅពេលនេះ។ សូមចុចប៊ូតុង "ព្យាយាមម្តងទៀត" ខាងក្រោម!'
+                };
+            }
+
+            return {
+                success: false,
+                errorMsg: 'មិនស្គាល់ប្រភេទសេវាកម្ម!'
+            };
+        }
+
+        function renderCompletedMediaCard(result) {
+            document.getElementById('step-3-processing-card').classList.add('hidden');
+            const step4 = document.getElementById('step-4-result-card');
+            step4.classList.remove('hidden');
+
+            const statusBadge = document.getElementById('result-status-badge');
+            const fileBadge = document.getElementById('result-file-badge');
+            const titleEl = document.getElementById('result-media-title');
+            const wrapper = document.getElementById('media-preview-wrapper');
+            const actionBtns = document.getElementById('download-action-buttons');
+
+            if (!result || !result.success) {
+                statusBadge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 text-xs font-bold flex items-center gap-1.5';
+                statusBadge.innerHTML = '<span>⚠️</span> មិនទាន់ជោគជ័យ';
+                fileBadge.textContent = 'RETRY';
+                titleEl.textContent = result && result.title ? result.title : 'ការទាញទិន្នន័យត្រូវបានរំខាន';
+
+                wrapper.innerHTML = `
+                    <div class="p-4 text-center space-y-2">
+                        <p class="text-xs text-rose-200 leading-relaxed">${result && result.errorMsg ? result.errorMsg : 'សូមព្យាយាមម្តងទៀត!'}</p>
+                    </div>
+                `;
+
+                actionBtns.innerHTML = `
+                    <button onclick="startSegmentedProcessing()" class="col-span-2 py-3.5 px-4 rounded-2xl font-extrabold text-xs text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_18px_rgba(255,193,7,0.4)] flex items-center justify-center gap-2">
+                        <span>🔄</span>
+                        <span>ព្យាយាមទាញយកម្តងទៀត</span>
+                    </button>
+                `;
+                step4.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            statusBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold flex items-center gap-1.5';
+            statusBadge.innerHTML = '<span>✅</span> រួចរាល់ 100%';
+            fileBadge.textContent = result.ext;
+            titleEl.textContent = result.title;
+
+            if (result.type === 'video') {
+                wrapper.innerHTML = `
+                    <video controls playsinline preload="metadata" poster="${result.thumbnail || ''}" class="w-full max-h-60 object-contain bg-black">
+                        <source src="${result.url}" type="video/mp4">
+                    </video>
+                `;
+            } else {
+                const thumbBanner = result.thumbnail
+                    ? `<img src="${result.thumbnail}" alt="Cover" class="w-16 h-16 rounded-xl object-cover border border-amber-400/40 shrink-0">`
+                    : `<div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">🎵</div>`;
+                wrapper.innerHTML = `
+                    <div class="p-4 flex flex-col gap-3 bg-gradient-to-r from-slate-900 to-slate-800">
+                        <div class="flex items-center gap-3">
+                            ${thumbBanner}
+                            <div class="text-xs text-slate-200 font-semibold line-clamp-2">${result.title}</div>
+                        </div>
+                        <audio controls preload="metadata" class="w-full h-10">
+                            <source src="${result.url}">
+                        </audio>
+                    </div>
+                `;
+            }
+
+            actionBtns.innerHTML = `
+                <button onclick="triggerRealDownload('phone')" class="py-3.5 px-3 rounded-2xl font-bold text-xs text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_18px_rgba(0,242,254,0.35)] flex items-center justify-center gap-2">
+                    <span class="text-base">📱</span>
+                    <span>ទាញយកចូលទូរសព្ទ</span>
+                </button>
+                <button onclick="triggerRealDownload('pc')" class="py-3.5 px-3 rounded-2xl font-bold text-xs text-slate-950 bg-gradient-to-r from-amber-300 to-orange-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_18px_rgba(255,193,7,0.35)] flex items-center justify-center gap-2">
+                    <span class="text-base">💻</span>
+                    <span>ទាញយកចូលកុំព្យូទ័រ</span>
+                </button>
+            `;
+
+            step4.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+            }
+        }
+
+        function triggerRealDownload(deviceTarget) {
+            if (!preparedDirectExternalUrl) {
+                showToast('សូមដំណើរការទាញយកជាមុនសិន!');
+                return;
+            }
+
+            const targetLabel = deviceTarget === 'phone' ? 'ទូរសព្ទ' : 'កុំព្យូទ័រ';
+            showToast(`កំពុងចាប់ផ្តើមទាញយកឯកសារពិតចូល${targetLabel}...`);
+
+            if (tg && typeof tg.openLink === 'function' && deviceTarget === 'phone') {
+                try {
+                    tg.openLink(preparedDirectExternalUrl);
+                    return;
+                } catch (e) {}
+            }
+
+            const a = document.createElement('a');
+            a.href = preparedDirectExternalUrl;
+            a.setAttribute('download', preparedDownloadFilename);
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 3400);
+        }
+
+        // =========================================================
+        // 11. START ON WINDOW LOAD
+        // =========================================================
+        window.onload = function () {
+            loadAppState();
+            initTelegram();
+            syncAllDynamicUI();
+            init3DSpaceBackground();
+            updateNetworkMonitor();
+            setInterval(updateNetworkMonitor, 2500);
+            setInterval(() => initAndSyncVerifiedVisitors(currentTelegramUserId), 10000);
+            window.addEventListener('online', updateNetworkMonitor);
+            window.addEventListener('offline', updateNetworkMonitor);
+            runIntroSequence();
+        };
+    </script>
+</body>
+</html>
